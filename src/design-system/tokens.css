@@ -1,0 +1,51 @@
+/* SIGNAL / SYSTEM v1.0. Shared source of truth for operations and explorer. */
+:root {
+  color-scheme: dark;
+  --fs-canvas: #091920;
+  --fs-rail: #102129;
+  --fs-panel: #11242b;
+  --fs-panel-raised: #152a32;
+  --fs-surface: #1b323a;
+  --fs-surface-hover: #20414a;
+  --fs-border: rgba(178, 211, 217, .14);
+  --fs-border-strong: rgba(178, 211, 217, .25);
+  --fs-text: #e8f3f3;
+  --fs-text-secondary: #b2c8cc;
+  --fs-text-muted: #8ca8b1;
+  --fs-signal: #55d8c4;
+  --fs-signal-soft: rgba(83, 218, 194, .12);
+  --fs-warning: #f0b65b;
+  --fs-warning-soft: rgba(236, 174, 80, .12);
+  --fs-critical: #f17c79;
+  --fs-info: #85b8e8;
+  --fs-neutral: #9cb3bd;
+  --fs-focus: #9cf5e7;
+  --fs-font: Inter, Aptos, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --fs-type-xs: .75rem;
+  --fs-type-sm: .875rem;
+  --fs-type-body: 1rem;
+  --fs-type-lg: 1.25rem;
+  --fs-type-xl: 1.75rem;
+  --fs-type-display: clamp(2.4rem, 5vw, 4.5rem);
+  --fs-space-1: 4px;
+  --fs-space-2: 8px;
+  --fs-space-3: 12px;
+  --fs-space-4: 16px;
+  --fs-space-5: 20px;
+  --fs-space-6: 24px;
+  --fs-space-8: 32px;
+  --fs-space-10: 40px;
+  --fs-space-12: 48px;
+  --fs-radius-sm: 6px;
+  --fs-radius-md: 9px;
+  --fs-radius-lg: 14px;
+  --fs-radius-xl: 20px;
+  --fs-radius-pill: 999px;
+  --fs-shadow-floating: 0 24px 68px rgba(0, 12, 18, .33);
+  --fs-duration-fast: 140ms;
+  --fs-duration-normal: 220ms;
+  --fs-easing: cubic-bezier(.22, .8, .22, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --fs-duration-fast: 0ms; --fs-duration-normal: 0ms; }
+}

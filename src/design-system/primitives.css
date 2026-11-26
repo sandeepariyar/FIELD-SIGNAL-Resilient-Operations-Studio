@@ -1,0 +1,41 @@
+/* Reusable visual + behavior contracts. The same classes run in both surfaces. */
+.fs-button {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; min-height: 40px; padding: 9px 14px; border: 1px solid transparent;
+  border-radius: var(--fs-radius-sm); background: transparent; color: var(--fs-text);
+  font: 760 .8125rem/1.3 var(--fs-font); letter-spacing: .01em;
+  white-space: nowrap; cursor: pointer; text-decoration: none;
+  transition: color var(--fs-duration-fast) var(--fs-easing), background var(--fs-duration-fast) var(--fs-easing), border-color var(--fs-duration-fast) var(--fs-easing), transform var(--fs-duration-fast) var(--fs-easing);
+}
+.fs-button--primary { color: #092e2d; border-color: var(--fs-signal); background: var(--fs-signal); }
+.fs-button--primary:hover:not(:disabled) { background: #79ebd8; }
+.fs-button--secondary { color: var(--fs-text); border-color: #4b6871; background: #172d35; }
+.fs-button--secondary:hover:not(:disabled) { background: #20463e; border-color: #5bbcab; }
+.fs-button--quiet { color: var(--fs-text-secondary); border-color: var(--fs-border-strong); background: #132a33; }
+.fs-button--quiet:hover:not(:disabled) { color: var(--fs-text); background: var(--fs-surface-hover); }
+.fs-button--danger { color: #ffd5d4; border-color: rgba(241, 124, 121, .5); background: rgba(241, 124, 121, .12); }
+.fs-button--danger:hover:not(:disabled) { background: rgba(241, 124, 121, .22); }
+.fs-button--small { min-height: 33px; padding: 6px 10px; font-size: .75rem; }
+.fs-button:disabled { opacity: .45; cursor: not-allowed; }
+.fs-button:focus-visible, .fs-segment button:focus-visible, .fs-evidence-row:focus-visible,
+.fs-option:focus-visible, .fs-token-copy:focus-visible { outline: 2px solid var(--fs-focus); outline-offset: 3px; }
+.fs-status { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--fs-radius-sm); padding: 6px 9px; font-size: .6875rem; font-weight: 800; letter-spacing: .025em; border: 1px solid transparent; white-space: nowrap; }
+.fs-status--live { color: #8af0dc; background: rgba(83, 218, 194, .11); border-color: rgba(83, 218, 194, .35); }
+.fs-status--delayed { color: #f4c87d; background: rgba(240, 182, 91, .13); border-color: rgba(240, 182, 91, .48); }
+.fs-status--stale { color: #ffd194; background: rgba(240, 182, 91, .11); border-color: rgba(240, 182, 91, .48); }
+.fs-status--offline { color: #ffafad; background: rgba(241, 124, 121, .12); border-color: rgba(241, 124, 121, .42); }
+.fs-status--unknown { color: #c4d1d8; background: rgba(156, 179, 189, .10); border-color: rgba(156, 179, 189, .30); }
+.fs-segment { display: inline-flex; align-items: center; border: 1px solid var(--fs-border-strong); border-radius: 7px; background: #10242d; overflow: hidden; }
+.fs-segment button { display: inline-flex; justify-content: center; align-items: center; gap: 6px; color: #abc1c7; border: 0; padding: 9px 11px; background: transparent; font-size: .75rem; font-weight: 690; cursor: pointer; }
+.fs-segment button + button { border-left: 1px solid var(--fs-border); }
+.fs-segment button[aria-pressed="true"], .fs-segment button.selected { color: #b1f1e3; background: #1a4844; }
+.fs-segment button:hover:not([aria-pressed="true"]) { color: white; background: #1a333d; }
+.fs-surface { background: var(--fs-panel-raised); border: 1px solid var(--fs-border-strong); border-radius: var(--fs-radius-md); }
+.fs-evidence-row { display: flex; align-items: center; gap: 10px; text-align: left; border: 1px solid rgba(170, 203, 211, .13); border-radius: 7px; background: #172d36; color: var(--fs-text); padding: 9px; }
+.fs-evidence-row:hover { background: #1c3841; border-color: #587b7f; }
+.fs-evidence-row[aria-pressed="true"] { background: #1c3c3e; border-color: #70b8aa; }
+.fs-state-mark { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--fs-signal); }
+.fs-state-mark--delayed, .fs-state-mark--stale { background: var(--fs-warning); }
+.fs-state-mark--offline { background: var(--fs-critical); }
+.fs-state-mark--unknown { background: var(--fs-neutral); }
+@media (prefers-reduced-motion: reduce) { .fs-button { transition: none; } }
