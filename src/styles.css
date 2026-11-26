@@ -38,6 +38,9 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .header-statuses { gap: 13px; white-space: nowrap; }
 .system-health { color: var(--teal); font-size: 12px; letter-spacing: .4px; font-weight: 750; display: flex; align-items: center; gap: 8px; }
 .simulation-badge { border: 1px solid #408e99; border-radius: 6px; background: rgba(53, 167, 177, .08); color: #79d9e2; font-size: 11px; font-weight: 800; padding: 8px 10px; letter-spacing: .5px; }
+.header-info-link { display: inline-flex; gap: 6px; align-items: center; color: #c9e3df; text-decoration: none; border: 1px solid #365661; border-radius: 6px; padding: 8px 10px; font-size: 11px; letter-spacing: .05em; font-weight: 800; }
+.header-info-link:hover { border-color: var(--teal); color: var(--teal); background: #1b3b42; }
+.header-info-link:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
 .user-label { margin-left: 4px; padding-left: 15px; border-left: 1px solid var(--line-strong); color: #d2e0e2; font-weight: 650; }
 .status-pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; padding: 6px 9px; font-size: 11px; font-weight: 800; letter-spacing: .2px; }
 .status-pill.warning { color: #f4c16c; border: 1px solid rgba(240, 182, 91, .55); background: rgba(236, 170, 73, .09); }

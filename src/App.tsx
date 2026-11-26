@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Activity, AlertTriangle, BookOpen, CheckCircle2, CircleHelp, Clock3, Gauge, Layers3, Map, Palette, RadioTower, ShieldCheck, SlidersHorizontal, Snowflake } from 'lucide-react';
+import { Activity, AlertTriangle, BookOpen, CheckCircle2, CircleHelp, Clock3, Gauge, Info, Layers3, Map, Palette, RadioTower, ShieldCheck, SlidersHorizontal, Snowflake } from 'lucide-react';
 import Inspector from './components/Inspector';
 import MapScene from './components/MapScene';
 import SignalExplorer from './components/SignalExplorer';
@@ -16,6 +16,7 @@ const navigation: { id: NavItem; label: string; icon: typeof Map }[] = [
 ];
 
 export default function App() {
+  const base = import.meta.env.BASE_URL;
   const [time, setTime] = useState(MAX_MINUTE);
   const [selected, setSelected] = useState<SourceId>('R-03');
   const [lens, setLens] = useState<MapLens>('situation');
@@ -84,6 +85,7 @@ export default function App() {
           {snapshot.incidentOpen && <span className="status-pill warning compact"><AlertTriangle size={14} /> {snapshot.degradedCount > 0 ? `${snapshot.degradedCount} SOURCE STALE` : '1 LINK INTERRUPTED'}</span>}
           {!snapshot.incidentOpen && <span className="status-pill success compact"><ShieldCheck size={14} /> ALL SOURCES LIVE</span>}
           <span className="simulation-badge">SIMULATION ONLY</span>
+          <a className="header-info-link" href={`${base}info/index.html`} title="About the project"><Info size={15} /> ABOUT</a>
           <span className="user-label">Leena</span>
         </div>
       </header>
@@ -97,7 +99,7 @@ export default function App() {
             })}
           </div>
           <div className="sidebar-secondary">
-            <a className="sidebar-item muted" href="/design-system/index.html" aria-label="Design system" title="Explore the design system"><Palette size={19} strokeWidth={1.7} /><span>System</span></a>
+            <a className="sidebar-item muted" href={`${base}design-system/index.html`} aria-label="Design system" title="Explore the design system"><Palette size={19} strokeWidth={1.7} /><span>System</span></a>
             <button className="sidebar-item muted" onClick={() => setShowHelp(true)} title="Keyboard shortcuts"><CircleHelp size={19} strokeWidth={1.7} /><span>Help</span></button>
           </div>
         </nav>
@@ -118,7 +120,7 @@ export default function App() {
 
       <footer className="app-footer">
         <div className="footer-left"><span className="footer-state"><CheckCircle2 size={14} /> UI HEALTHY</span><span className="footer-divider" />Bundled OSM-based regional map <span className="footer-dot">•</span> Synthetic equipment telemetry <span className="footer-dot">•</span> Simulated inferences</div>
-        <div className="footer-right"><SlidersHorizontal size={14} /> Replay {formatSimTime(time)} <span className="footer-divider" /><RadioTower size={14} /> 3 sources <span className="footer-divider" /><a href="/design-system/index.html" className="footer-design-link"><BookOpen size={14} /> DESIGN SYSTEM</a></div>
+        <div className="footer-right"><SlidersHorizontal size={14} /> Replay {formatSimTime(time)} <span className="footer-divider" /><RadioTower size={14} /> 3 sources <span className="footer-divider" /><a href={`${base}design-system/index.html`} className="footer-design-link"><BookOpen size={14} /> DESIGN SYSTEM</a></div>
       </footer>
 
       {showHelp && (
@@ -129,7 +131,7 @@ export default function App() {
             <div className="help-row"><span>Move replay cursor ±15 seconds</span><div><kbd>←</kbd><kbd>→</kbd></div></div>
             <div className="help-row"><span>Switch map lenses</span><div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></div></div>
             <div className="help-row"><span>Open help</span><kbd>?</kbd></div>
-            <div className="help-row"><span>Shared tokens and interactive components</span><a href="/design-system/index.html" className="help-system-link">Open design system</a></div>
+            <div className="help-row"><span>Shared tokens and interactive components</span><a href={`${base}design-system/index.html`} className="help-system-link">Open design system</a></div>
             <p>All assets, incidents, telemetry and assessments are synthetic. The northern Finland basemap is a bundled, attributed OpenStreetMap-based regional extract. A coordinate-only fallback is provided if the map renderer cannot initialize.</p>
           </section>
         </div>

@@ -1,5 +1,19 @@
 # FIELD SIGNAL
 
+**RESILIENT OPERATIONS / INTERACTIVE ENGINEERING DEMO**
+
+[![Launch the interactive studio](docs/launch-studio.svg)](https://sandeepariyar.github.io/FIELD-SIGNAL-Resilient-Operations-Studio/)
+[![Explore SIGNAL / SYSTEM](docs/design-system.svg)](https://sandeepariyar.github.io/FIELD-SIGNAL-Resilient-Operations-Studio/design-system/index.html)
+[![Open the project briefing](docs/project-briefing.svg)](https://sandeepariyar.github.io/FIELD-SIGNAL-Resilient-Operations-Studio/info/index.html)
+
+| LIVE PREVIEW | PROJECT STATUS | IMPLEMENTATION |
+| :--- | :--- | :--- |
+| [Operations Studio](https://sandeepariyar.github.io/FIELD-SIGNAL-Resilient-Operations-Studio/) | Simulation only / no live infrastructure | React 19 · TypeScript · MapLibre · Canvas |
+| [Design System Explorer](https://sandeepariyar.github.io/FIELD-SIGNAL-Resilient-Operations-Studio/design-system/index.html) | Shared tokens + interactive components | Vite · Vitest · SVG / CSS |
+| [Interactive Project Briefing](https://sandeepariyar.github.io/FIELD-SIGNAL-Resilient-Operations-Studio/info/index.html) | Nordic operations UI | Accessible state and keyboard patterns |
+
+> This repository publishes the complete reproducible alpha. **Start with the live Studio** to explore map selection, evidence, comparison and replay. The information screen uses the same visual language and has direct buttons for the actual product, design system and source.
+
 **Resilient Operations Studio** is an independent, civilian geospatial UX and engineering demonstration. It explores trustworthy incident investigation: map context, source freshness, modeled link-health comparison and synchronized replay.
 
 > **Simulation only.** All asset locations, identities, telemetry, incidents, review decisions and inference scores are fictional. The locally bundled regional map is based on OpenFreeMap/OpenMapTiles/OpenStreetMap geographic data. This is not an operational system and has no relationship to NestOS or NestAI.
@@ -33,6 +47,16 @@ Build and test:
 npm test
 npm run build
 ```
+
+## GitHub Pages preview
+
+The public preview is built by `.github/workflows/deploy-pages.yml` on pushes to `main`. It runs tests, builds all three entry points with a GitHub Pages subpath and deploys the `dist` folder. The private Site build still uses `/`, so its existing URL stays unaffected.
+
+- [Operations workspace](https://sandeepariyar.github.io/FIELD-SIGNAL-Resilient-Operations-Studio/)
+- [SIGNAL / SYSTEM component explorer](https://sandeepariyar.github.io/FIELD-SIGNAL-Resilient-Operations-Studio/design-system/index.html)
+- [Studio-style project information](https://sandeepariyar.github.io/FIELD-SIGNAL-Resilient-Operations-Studio/info/index.html)
+
+All map tile, sprite and font requests use the configured Vite base path. No external tile API key is needed for the bundled Northern Finland region.
 
 ## Interaction model
 

@@ -22,8 +22,25 @@ describe('SIGNAL / SYSTEM integration contracts', () => {
 
   it('links to the explicitly built static design-system entry', () => {
     const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
-    expect(app).toContain('href="/design-system/index.html"');
+    expect(app).toContain('const base = import.meta.env.BASE_URL');
+    expect(app).toContain('`${base}design-system/index.html`');
     const html = readFileSync(new URL('../design-system/index.html', import.meta.url), 'utf8');
     expect(html).toContain('/src/design-system/main.tsx');
+  });
+
+  it('has a studio-styled briefing entry point with live navigation', () => {
+    const html = readFileSync(new URL('../info/index.html', import.meta.url), 'utf8');
+    const briefing = readFileSync(new URL('../src/info/InfoPage.tsx', import.meta.url), 'utf8');
+    expect(html).toContain('/src/info/main.tsx');
+    expect(briefing).toContain('href={`${base}design-system/index.html`}');
+    expect(briefing).toContain('href={base}');
+    expect(briefing).toContain('role="tablist"');
+  });
+
+  it('uses the Vite base path for map tiles, fonts and sprites', () => {
+    const map = readFileSync(new URL('../src/components/MapScene.tsx', import.meta.url), 'utf8');
+    expect(map).toContain('import.meta.env.BASE_URL');
+    expect(map).toContain('`${mapAssetRoot}tiles/{z}/{x}/{y}.pbf`');
+    expect(map).toContain('`${mapAssetRoot}fonts/{fontstack}/{range}.pbf`');
   });
 });

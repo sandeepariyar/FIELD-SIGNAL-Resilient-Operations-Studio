@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="47" viewBox="0 0 212 47" role="img" aria-label="View project briefing">
+  <rect x=".5" y=".5" width="211" height="46" rx="7" fill="#18323b" stroke="#567a7e"/>
+  <rect x="21" y="11" width="19" height="25" rx="2" fill="none" stroke="#86e4d2" stroke-width="1.7"/>
+  <path d="M25 17H36M25 22H36M25 27H32" stroke="#86e4d2" stroke-width="1.5"/>
+  <text x="52" y="29.2" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="800" letter-spacing=".5" fill="#d8f2ec">PROJECT BRIEFING</text>
+</svg>

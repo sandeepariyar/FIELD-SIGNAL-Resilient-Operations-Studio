@@ -103,7 +103,7 @@ export default function Explorer() {
   return <div className="ds-shell" data-density={density}>
     <header className="ds-header">
       <div className="ds-brand"><div className="ds-symbol"><Snowflake size={23}/></div><span className="ds-brand-primary">FIELD SIGNAL</span><span className="ds-brand-divider"/><span className="ds-brand-secondary">SIGNAL / SYSTEM</span><span className="ds-version">v1.0</span></div>
-      <div className="ds-header-right"><span className="ds-header-note"><span className="ds-state-led" /> LIVE COMPONENT LIBRARY</span><a href="/" className="ds-back-link"><ArrowLeft size={15}/> Operations workspace</a></div>
+      <div className="ds-header-right"><span className="ds-header-note"><span className="ds-state-led" /> LIVE COMPONENT LIBRARY</span><a href={import.meta.env.BASE_URL} className="ds-back-link"><ArrowLeft size={15}/> Operations workspace</a></div>
     </header>
     <div className="ds-layout">
       <aside className="ds-sidebar" aria-label="Design system chapters">
@@ -116,7 +116,7 @@ export default function Explorer() {
 
       <main className="ds-main">
         <section className="ds-hero">
-          <div className="ds-hero-copy"><div className="ds-overline"><span className="ds-overline-mark"/> DESIGN ENGINEERING · COMPONENT FOUNDATIONS</div><h1>Clarity, even<br/><em>under uncertainty.</em></h1><p>A living design system for resilient operations. Shared tokens, executable controls, explicit evidence states and quiet, Nordic visual discipline.</p><div className="ds-hero-links"><button onClick={() => goToSection('components')} className="ds-hero-cta">Explore components <ArrowUpRight size={17}/></button><a href="/" className="ds-hero-secondary">See it in the product <ArrowUpRight size={16}/></a></div></div>
+          <div className="ds-hero-copy"><div className="ds-overline"><span className="ds-overline-mark"/> DESIGN ENGINEERING · COMPONENT FOUNDATIONS</div><h1>Clarity, even<br/><em>under uncertainty.</em></h1><p>A living design system for resilient operations. Shared tokens, executable controls, explicit evidence states and quiet, Nordic visual discipline.</p><div className="ds-hero-links"><button onClick={() => goToSection('components')} className="ds-hero-cta">Explore components <ArrowUpRight size={17}/></button><a href={import.meta.env.BASE_URL} className="ds-hero-secondary">See it in the product <ArrowUpRight size={16}/></a></div></div>
           <div className="ds-hero-visual" aria-hidden="true"><div className="ds-orbit ds-orbit-outer"/><div className="ds-orbit ds-orbit-inner"/><div className="ds-orbit-mid"/><div className="ds-hero-core"><Snowflake size={44} strokeWidth={1.1}/></div><div className="ds-orbit-point ds-orbit-point-a"/><div className="ds-orbit-point ds-orbit-point-b"/><div className="ds-visual-callout ds-visual-callout-a"><span>STATUS MODEL</span><b>Independent states</b></div><div className="ds-visual-callout ds-visual-callout-b"><span>ENGINEERING</span><b>One token source</b></div></div>
         </section>
 
@@ -149,7 +149,7 @@ export default function Explorer() {
         <section className="ds-section ds-section-final" id="interaction">
           <SectionHeading eyebrow="INTERACTION CONTRACTS" title="Motion with a reason." description="Feedback is quick, low-amplitude and optional. Controls remain meaningful for keyboard and reduced-motion users."/>
           <div className="ds-contract-grid"><article className="ds-panel ds-contract-card"><span className="ds-contract-icon"><MousePointer2 size={21}/></span><strong>Action acknowledgment</strong><p>140 ms feedback for hover and state changes, with persistent text confirmation after a local action.</p><code>--fs-duration-fast</code></article><article className="ds-panel ds-contract-card"><span className="ds-contract-icon"><Waves size={21}/></span><strong>Context transition</strong><p>220 ms easing to connect selection changes without moving the operator's focal point.</p><code>--fs-duration-normal</code></article><article className="ds-panel ds-contract-card"><span className="ds-contract-icon"><CheckCircle2 size={21}/></span><strong>Accessible by default</strong><p>Semantic buttons, pressed states, visible focus rings and reduced-motion handling.</p><code>:focus-visible / aria-pressed</code></article></div>
-          <div className="ds-end-card"><div><span className="ds-overline"><Sparkles size={15}/> FROM DESIGN DECISIONS TO PRODUCT</span><h3>Built into FIELD SIGNAL.</h3><p>The operations workspace and this explorer load the same tokens and component primitives. Product-specific patterns stay close to the simulated evidence model.</p></div><a className="ds-end-link" href="/"><Map size={18}/> Open operations workspace <ArrowUpRight size={17}/></a></div>
+          <div className="ds-end-card"><div><span className="ds-overline"><Sparkles size={15}/> FROM DESIGN DECISIONS TO PRODUCT</span><h3>Built into FIELD SIGNAL.</h3><p>The operations workspace and this explorer load the same tokens and component primitives. Product-specific patterns stay close to the simulated evidence model.</p></div><a className="ds-end-link" href={import.meta.env.BASE_URL}><Map size={18}/> Open operations workspace <ArrowUpRight size={17}/></a></div>
         </section>
       </main>
     </div>

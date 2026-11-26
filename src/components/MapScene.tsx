@@ -86,18 +86,18 @@ export default function MapScene({ snapshot, lens, selected, onSelect, onReview 
     let mapInstance: maplibregl.Map | null = null;
     let timeout: number | undefined;
     const initialize = async () => {
-      const response = await fetch('/map/style.json');
+      const mapAssetRoot = new URL(`${import.meta.env.BASE_URL}map/`, window.location.origin).href;
+      const response = await fetch(`${mapAssetRoot}style.json`);
       if (!response.ok) throw new Error(`Bundled map style unavailable (${response.status})`);
       const style = await response.json() as maplibregl.StyleSpecification;
       // MapLibre requires absolute URLs in loaded style sprite definitions.
       // Construct them at runtime so the same bundle works on localhost and
       // its private deployed origin, without requests to external map APIs.
-      const origin = window.location.origin;
-      style.sprite = `${origin}/map/sprites/ofm`;
-      style.glyphs = `${origin}/map/fonts/{fontstack}/{range}.pbf`;
+      style.sprite = `${mapAssetRoot}sprites/ofm`;
+      style.glyphs = `${mapAssetRoot}fonts/{fontstack}/{range}.pbf`;
       const vector = style.sources.openmaptiles;
       if (!vector || vector.type !== 'vector') throw new Error('Local vector source missing');
-      vector.tiles = [`${origin}/map/tiles/{z}/{x}/{y}.pbf`];
+      vector.tiles = [`${mapAssetRoot}tiles/{z}/{x}/{y}.pbf`];
       // Prevent MapLibre requesting coordinates outside our bounded regional
       // extract. Without bounds, missing tiles produce noisy worker errors.
       vector.bounds = [20.5, 64.8, 32.0, 68.2];

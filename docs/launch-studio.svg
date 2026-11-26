@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="47" viewBox="0 0 212 47" role="img" aria-label="Launch interactive studio">
+  <rect x=".5" y=".5" width="211" height="46" rx="7" fill="#64dfcd" stroke="#7cf3dd"/>
+  <path d="M19 14.5 19 32.5 33 23.5Z" fill="#0b3532"/>
+  <text x="45" y="29.2" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="800" letter-spacing=".6" fill="#0b3532">LAUNCH STUDIO</text>
+</svg>

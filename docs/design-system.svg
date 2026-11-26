@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="197" height="47" viewBox="0 0 197 47" role="img" aria-label="Open design system">
+  <rect x=".5" y=".5" width="196" height="46" rx="7" fill="#18323b" stroke="#567a7e"/>
+  <path d="M20 17 30 11 40 17 30 23 20 17M20 24 30 30 40 24M20 31 30 37 40 31" fill="none" stroke="#86e4d2" stroke-width="1.7" stroke-linejoin="round"/>
+  <text x="52" y="29.2" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="800" letter-spacing=".5" fill="#d8f2ec">DESIGN SYSTEM</text>
+</svg>
