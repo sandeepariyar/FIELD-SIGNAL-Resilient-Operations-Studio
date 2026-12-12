@@ -1,0 +1,31 @@
+buildscript {
+ repositories { google(); mavenCentral(); gradlePluginPortal() }
+ dependencies {
+ classpath 'com.android.tools.build:gradle:9.1.1'
+ classpath 'org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.2.10'
+ }
+}
+apply plugin:'com.android.application'
+apply plugin:'org.jetbrains.kotlin.plugin.compose'
+android {
+ namespace 'fi.signal'
+ compileSdk 36
+ defaultConfig { applicationId 'fi.signal.environment'; minSdk 26; targetSdk 36; versionCode 1; versionName "1" }
+ buildFeatures { compose true }
+}
+dependencies {
+ implementation 'androidx.activity:activity-compose:1.10.1'
+ implementation 'androidx.compose.material3:material3-android:1.3.0'
+}
+android.testOptions.unitTests.includeAndroidResources = true
+dependencies {
+ testImplementation 'junit:junit:4.13.2'
+ testImplementation 'org.robolectric:robolectric:4.16.1'
+ testImplementation 'androidx.compose.ui:ui-test-junit4:1.7.0'
+ debugImplementation 'androidx.compose.ui:ui-test-manifest:1.7.0'
+}
+tasks.withType(Test).configureEach {
+ systemProperty 'frames',project.findProperty('frames') ?: temporaryDir.absolutePath
+ systemProperty 'robolectric.dependency.repo.url','https://repo.maven.apache.org/maven2'
+ maxHeapSize='1800m'
+}
